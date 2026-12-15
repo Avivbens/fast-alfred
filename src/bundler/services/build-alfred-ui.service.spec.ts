@@ -1,19 +1,10 @@
 import { spawnSync } from 'node:child_process'
-import {
-    chmodSync,
-    copyFileSync,
-    mkdirSync,
-    mkdtempSync,
-    readFileSync,
-    realpathSync,
-    rmSync,
-    writeFileSync,
-} from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
+import { ALFRED_UI_SCRIPT_LAUNCHER } from '@common/constants'
 import type { AlfredUiComponent } from '@models/alfred-ui.model'
-import { ALFRED_UI_SCRIPT_LAUNCHER } from '@models/alfred-ui.model'
 import { ARGS_STDIN_VARIABLE } from '../../core/client.config'
 import { defineAlfredUi, runScript } from '../../ui/alfred-ui.helpers'
 import { BUNDLER_DEFAULTS } from '../constants/bundler-options-defaults.config'
@@ -128,7 +119,6 @@ describe('buildAlfredUis', () => {
         const runNode = join(assetsDir, 'run-node.sh')
         mkdirSync(assetsDir, { recursive: true })
         copyFileSync(resolve(__dirname, '../assets/run-node.sh'), runNode)
-        chmodSync(runNode, 0o755)
         writeFileSync(join(targetDir, 'ui-echo.js'), ECHO_SCRIPT)
         writeFileSync(uiFile, `export default ${JSON.stringify(ui)}`)
 

@@ -1,5 +1,5 @@
+import { ALFRED_UI_SCRIPT_LAUNCHER } from '@common/constants'
 import type { AlfredUi, AlfredUiPulse } from '@models/alfred-ui.model'
-import { ALFRED_UI_SCRIPT_LAUNCHER } from '@models/alfred-ui.model'
 
 /**
  * @description
