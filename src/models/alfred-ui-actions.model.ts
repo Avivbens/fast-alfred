@@ -1,4 +1,10 @@
-import type { AlfredUi, AlfredUiComponent, AlfredUiPulse, AlfredUiUntypedComponent } from './alfred-ui.model'
+import type {
+    AlfredUi,
+    AlfredUiComponent,
+    AlfredUiDataview,
+    AlfredUiPulse,
+    AlfredUiUntypedComponent,
+} from './alfred-ui.model'
 
 /**
  * Dataview cells are left out, since their ids name row fields rather than components to update
@@ -26,9 +32,23 @@ type ComponentUpdate<T> = T extends { readonly type: infer Type }
  */
 export type AlfredUiIds<TUi extends AlfredUi> = AlfredUi extends TUi ? string : ComponentIds<TUi['window']['root']>
 
+/**
+ * A dataview's rows are keyed by the ids of its own cell, which the component type alone can't know
+ */
+type DataviewUpdate<TUi extends AlfredUi, TDataview extends AlfredUiIds<TUi>> = Omit<
+    ComponentUpdate<AlfredUiDataview>,
+    'data'
+> & {
+    data?: Omit<AlfredUiDataview['data'], 'src'> & { src?: readonly AlfredUiDataRow<TUi, TDataview>[] }
+}
+
 type AlfredUiUpdates<TUi extends AlfredUi> = AlfredUi extends TUi
     ? Record<string, Record<string, unknown>>
-    : { [Id in AlfredUiIds<TUi>]?: ComponentUpdate<FindComponent<TUi['window']['root'], Id>> }
+    : {
+          [Id in AlfredUiIds<TUi>]?: FindComponent<TUi['window']['root'], Id> extends { readonly type: 'dataview' }
+              ? DataviewUpdate<TUi, Id>
+              : ComponentUpdate<FindComponent<TUi['window']['root'], Id>>
+      }
 
 type CellIds<TUi extends AlfredUi, TDataview extends string> =
     FindComponent<TUi['window']['root'], TDataview> extends { readonly cell: { readonly root: infer Root } }
