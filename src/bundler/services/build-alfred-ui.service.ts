@@ -75,7 +75,7 @@ export function findAlfredUiIssues(ui: AlfredUi, scripts: string[]): string[] {
     const missingIds = referencedIds.filter((id) => id !== 'self' && !ids.includes(id))
     const missingScripts = nodes
         .filter((node) => node['src'] === ALFRED_UI_SCRIPT_LAUNCHER)
-        .map((node) => (node['args'] as string[] | undefined)?.[0] ?? '')
+        .map((node) => String([node['args']].flat()[0] ?? ''))
         .filter((script) => !scripts.includes(script))
 
     return [
@@ -114,7 +114,9 @@ async function loadAlfredUis(files: string[], evalDir: string): Promise<LoadedAl
         const { name } = parse(file)
         const { default: ui } = await import(join(evalDir, `${name}.mjs`))
         if (!ui?.window?.root) {
-            throw new Error(`${file}: default-export a UI made with \`defineAlfredUi\``)
+            throw new Error(
+                `${file}: default-export a UI made with \`defineAlfredUi\`, or leave the file out of \`alfredUis\``,
+            )
         }
 
         return { file, name: name.replace(/\.ui$/, ''), ui }
