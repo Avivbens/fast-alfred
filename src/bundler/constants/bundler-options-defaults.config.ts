@@ -8,6 +8,7 @@ export const BUNDLER_DEFAULTS: Required<BundlerOptions> = {
     assetsDir: 'assets',
     targetDir: 'esbuild',
     productionScripts: ['src/main/*.ts'],
+    alfredUis: ['src/ui/*.ui.ts'],
     esmHelpers: false,
     minify: false,
     treeShaking: true,

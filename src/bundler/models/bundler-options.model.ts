@@ -45,6 +45,15 @@ export interface BundlerOptions {
 
     /**
      * @description
+     * Alfred UIs, each default-exporting `defineAlfredUi(...)`.
+     * Each file is written to `<targetDir>/<name>.alfredui`, which is the path to set on the Alfred UI object.
+     *
+     * @default ['src/ui/*.ui.ts']
+     */
+    alfredUis?: string[]
+
+    /**
+     * @description
      * Whether to include JS code in the bundle, that resolve common issues when compiling both `esm` and `cjs` modules.
      * Most issues would be resolving `require`, `__dirname` and `__filename` variables.
      *

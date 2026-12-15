@@ -49,11 +49,17 @@ export async function buildOptions(): Promise<Required<BundlerOptions>> {
 
     const mergedObject = merge({}, BUNDLER_DEFAULTS, bundlerOptions ?? {})
 
+    /**
+     * lodash.merge merges arrays index by index, so `alfredUis: []` would keep the default glob instead of turning it off
+     */
+    const alfredUis = bundlerOptions?.alfredUis ?? BUNDLER_DEFAULTS.alfredUis
+
     const targetDir = resolve(cwd(), mergedObject.targetDir)
     const assetsDir = resolve(targetDir, mergedObject.assetsDir)
 
     const res: Required<BundlerOptions> = {
         ...mergedObject,
+        alfredUis,
         targetDir,
         assetsDir,
     }

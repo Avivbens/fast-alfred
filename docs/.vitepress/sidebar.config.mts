@@ -61,6 +61,18 @@ export const SIDEBAR: DefaultTheme.Sidebar = [
         ],
     },
     {
+        text: 'Alfred UI',
+        base: 'app/ui/',
+        link: 'alfred-ui',
+        collapsed: false,
+        items: [
+            {
+                text: 'UI Scripts ⚡',
+                link: 'scripts',
+            },
+        ],
+    },
+    {
         text: 'Troubleshooting',
         base: 'app/troubleshooting/',
         collapsed: false,

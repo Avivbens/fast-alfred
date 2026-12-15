@@ -43,4 +43,8 @@ features:
       link: '/app/setup/updates'
       details: Built-in, build-time helpers for seamless workflow updates, including automated installation and update checks.
       icon: '🔄'
+    - title: Alfred UI
+      link: '/app/ui/alfred-ui'
+      details: Write Alfred 6 UIs in TypeScript, with typed components and build-time checks.
+      icon: '🎨'
 ---

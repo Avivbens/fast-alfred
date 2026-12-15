@@ -22,6 +22,7 @@
     "exports": {
         ".": "./lib/index.js",
         "./schemas": "./lib/schemas/index.js",
+        "./ui": "./lib/ui/index.js",
         "./package.json": "./package.json"
     },
     "main": "lib/index.js",
@@ -30,6 +31,9 @@
         "*": {
             "schemas": [
                 "lib/schemas/index.d.ts"
+            ],
+            "ui": [
+                "lib/ui/index.d.ts"
             ]
         }
     },

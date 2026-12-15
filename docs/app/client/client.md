@@ -217,6 +217,13 @@ Declare the routes with `alfredClient.router(routes)`, open one with `router.lin
 
 For a worked example, see [Routing](/app/client/routing.md).
 
+## `uiOutput`
+
+Outputs JSON Actions to update the Alfred UI that ran the script, e.g. new rows for a list or a new status text.
+Pass the UI made with `defineAlfredUi` first, so the ids and the properties of each update are checked against it.
+
+For a worked example, see [UI Scripts](/app/ui/scripts.md).
+
 ## `isDebuggerOpen`
 
 A boolean that indicates whether the Alfred debugger is currently open.

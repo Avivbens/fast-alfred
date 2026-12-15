@@ -11,6 +11,7 @@ import {
     WORKFLOW_METADATA_FILES,
 } from '../constants/bundler-options-defaults.config'
 import { buildOptions, cleanTarget, copyAssets } from '../utils/bundler.utils'
+import { buildAlfredUis } from './build-alfred-ui.service'
 
 export async function buildWorkflow() {
     const options = await buildOptions()
@@ -49,6 +50,7 @@ export async function buildWorkflow() {
         ...overrideEsbuildOptions,
     })
 
+    await buildAlfredUis(options)
     await copyAssets(assetsDir, ALL_ASSETS)
 }
 
