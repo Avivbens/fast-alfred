@@ -3,8 +3,10 @@ import type { AlfredUiActions, AlfredUiDataRow } from './alfred-ui-actions.model
 /**
  * @description
  * The launcher the build writes beside every `ui.json`, so UI scripts run from the workflow root like every other script
+ *
+ * Written with `./`, the form Alfred documents for a path relative to the `.alfredui` folder
  */
-export const ALFRED_UI_SCRIPT_LAUNCHER = 'run-script'
+export const ALFRED_UI_SCRIPT_LAUNCHER = './run-script'
 
 /**
  * @description
