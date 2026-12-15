@@ -4,6 +4,8 @@ import merge from 'lodash.merge'
 import { env } from 'node:process'
 import type { AlfredListItem } from '@models/alfred-list-item.model'
 import type { AlfredScriptFilter } from '@models/alfred-script-filter.model'
+import type { AlfredUiActions } from '@models/alfred-ui-actions.model'
+import type { AlfredUi } from '@models/alfred-ui.model'
 import {
     type ClientUpdatesConfig,
     type UpdatesConfigSavedMetadata,
@@ -274,6 +276,23 @@ export class FastAlfred {
         const outputWithRoutes = withRouterVariables(outputWithUpdate, this.activeRouter?.toVariables())
 
         const output = JSON.stringify(outputWithRoutes, null, '\t')
+        console.log(output)
+    }
+
+    /**
+     * @description
+     * Outputs JSON Actions to update the Alfred UI that ran this script
+     *
+     * @param ui - The UI made with `defineAlfredUi`, only so the ids and the properties of each update are checked against it
+     * @param actions - The JSON Actions to run on the UI
+     *
+     * @example
+     * ```typescript
+     *  alfredClient.uiOutput(processMonitor, { update: { ids: { processes: { data: { src: rows } } } } })
+     * ```
+     */
+    public uiOutput<TUi extends AlfredUi>(ui: TUi, actions: AlfredUiActions<TUi>) {
+        const output = JSON.stringify(actions)
         console.log(output)
     }
 
