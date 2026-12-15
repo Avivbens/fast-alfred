@@ -39,6 +39,25 @@ module.exports = {
 }
 ```
 
+## `alfredUis`
+
+By default, `fast-alfred` builds each [Alfred UI](/app/ui/alfred-ui) file in the `src/ui` directory, named `<name>.ui.ts`, into `<targetDir>/<name>.alfredui`.
+
+You can change that by the `alfredUis` property, which holds an array of glob patterns.
+
+##### Example
+
+```javascript
+/**
+ * @type {import('fast-alfred').FastAlfredConfig}
+ */
+module.exports = {
+    bundlerOptions: {
+        alfredUis: ['src/windows/*.ui.ts'], // Should contain all Alfred UI files under the `src/windows` directory
+    },
+}
+```
+
 ## `assets`
 
 By default, `fast-alfred` would bundle the `fast-alfred` runtime, `run-node.sh`.
