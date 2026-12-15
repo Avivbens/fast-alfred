@@ -43,7 +43,7 @@ module.exports = {
 
 By default, `fast-alfred` builds each [Alfred UI](/app/ui/alfred-ui) file in the `src/ui` directory, named `<name>.ui.ts`, into `<targetDir>/<name>.alfredui`.
 
-You can change that by the `alfredUis` property, which holds an array of glob patterns.
+You can change that by the `alfredUis` property, which holds an array of glob patterns. Set it to `[]` to build no Alfred UI.
 
 ##### Example
 
